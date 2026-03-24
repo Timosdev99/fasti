@@ -20,7 +20,15 @@ const T = {
 };
 
 
-function Particle({ pathId, color, dur, delay, r = 3 }) {
+interface ParticleProps {
+  pathId: string;
+  color: string;
+  dur: number;
+  delay: number;
+  r?: number;
+}
+
+function Particle({ pathId, color, dur, delay, r = 3 }: ParticleProps) {
   return (
     <circle r={r} fill={color} style={{ filter: `drop-shadow(0 0 ${r * 2}px ${color})` }}>
       <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" rotate="auto">
@@ -33,12 +41,26 @@ function Particle({ pathId, color, dur, delay, r = 3 }) {
 }
 
 
-function Node({ x, y, w = 108, h = 72, color, emoji, label, sub, floatDelay = 0, pulsePhase, cycleDur }) {
+interface NodeProps {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  color: string;
+  emoji: string;
+  label: string;
+  sub?: string;
+  floatDelay?: number;
+  pulsePhase?: number | null;
+  cycleDur: number;
+}
+
+function Node({ x, y, w = 108, h = 72, color, emoji, label, sub, floatDelay = 0, pulsePhase, cycleDur }: NodeProps) {
   const r = 10;
   const s = typeof pulsePhase === "number" ? pulsePhase : null;
   const s2 = s !== null ? Math.min(s + 0.02, 0.98) : null;
   const e = s !== null ? Math.min(s + 0.12, 0.95) : null;
-  const e2 = s !== null ? Math.min(e + 0.02, 0.99) : null;
+  const e2 = e !== null ? Math.min(e + 0.02, 0.99) : null;
   return (
     <g className="flow-node" style={{ animationDelay: `${floatDelay}s` }}>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={r}
@@ -82,7 +104,16 @@ function Node({ x, y, w = 108, h = 72, color, emoji, label, sub, floatDelay = 0,
 }
 
 
-function Pipe({ id, d, color, dashed, phaseStart, cycleDur }) {
+interface PipeProps {
+  id: string;
+  d: string;
+  color: string;
+  dashed?: boolean;
+  phaseStart?: number;
+  cycleDur: number;
+}
+
+function Pipe({ id, d, color, dashed, phaseStart, cycleDur }: PipeProps) {
   const s = typeof phaseStart === "number" ? phaseStart : 0;
   const s2 = Math.min(s + 0.02, 0.98);
   const e = Math.min(s + 0.12, 0.95);
@@ -115,7 +146,15 @@ function Pipe({ id, d, color, dashed, phaseStart, cycleDur }) {
 }
 
 
-function StepBadge({ x, y, n, color, label }) {
+interface StepBadgeProps {
+  x: number;
+  y: number;
+  n: string;
+  color: string;
+  label: string;
+}
+
+function StepBadge({ x, y, n, color, label }: StepBadgeProps) {
   return (
     <g>
       <rect x={x - 52} y={y - 10} width={104} height={20} rx={10}
@@ -170,7 +209,7 @@ export default function Flow() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const isOn = mode === "onramp";
-  const pr = isOn ? paths.onramp : paths.offramp;
+
   const cycleDur = 10;
   const stepsOn = 8;
   const stepsOff = 7;
@@ -261,24 +300,24 @@ export default function Flow() {
 
               {isOn ? (
                 <>
-                  <Pipe id="p1" d={pr.order} color={T.amber} cycleDur={cycleDur} phaseStart={phase(0, stepsOn)} />
-                  <Pipe id="p2" d={pr.match} color={T.teal} cycleDur={cycleDur} phaseStart={phase(1, stepsOn)} />
-                  <Pipe id="p3" d={pr.lpRelay} color={T.green} cycleDur={cycleDur} phaseStart={phase(2, stepsOn)} />
-                  <Pipe id="p4" d={pr.relEsc} color={T.indigo} cycleDur={cycleDur} phaseStart={phase(3, stepsOn)} />
-                  <Pipe id="p5" d={pr.bankMon} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(4, stepsOn)} />
-                  <Pipe id="p6" d={pr.bankConf} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(5, stepsOn)} />
-                  <Pipe id="p7" d={pr.escWal} color={T.purple} cycleDur={cycleDur} phaseStart={phase(6, stepsOn)} />
-                  <Pipe id="p8" d={pr.walUser} color={T.cyan} cycleDur={cycleDur} phaseStart={phase(7, stepsOn)} />
+                  <Pipe id="p1" d={paths.onramp.order} color={T.amber} cycleDur={cycleDur} phaseStart={phase(0, stepsOn)} />
+                  <Pipe id="p2" d={paths.onramp.match} color={T.teal} cycleDur={cycleDur} phaseStart={phase(1, stepsOn)} />
+                  <Pipe id="p3" d={paths.onramp.lpRelay} color={T.green} cycleDur={cycleDur} phaseStart={phase(2, stepsOn)} />
+                  <Pipe id="p4" d={paths.onramp.relEsc} color={T.indigo} cycleDur={cycleDur} phaseStart={phase(3, stepsOn)} />
+                  <Pipe id="p5" d={paths.onramp.bankMon} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(4, stepsOn)} />
+                  <Pipe id="p6" d={paths.onramp.bankConf} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(5, stepsOn)} />
+                  <Pipe id="p7" d={paths.onramp.escWal} color={T.purple} cycleDur={cycleDur} phaseStart={phase(6, stepsOn)} />
+                  <Pipe id="p8" d={paths.onramp.walUser} color={T.cyan} cycleDur={cycleDur} phaseStart={phase(7, stepsOn)} />
                 </>
               ) : (
                 <>
-                  <Pipe id="p1" d={pr.walEsc} color={T.amber} cycleDur={cycleDur} phaseStart={phase(0, stepsOff)} />
-                  <Pipe id="p2" d={pr.escGaia} color={T.purple} cycleDur={cycleDur} phaseStart={phase(1, stepsOff)} />
-                  <Pipe id="p3" d={pr.gaiaLp} color={T.teal} cycleDur={cycleDur} phaseStart={phase(2, stepsOff)} />
-                  <Pipe id="p4" d={pr.lpBank} color={T.green} cycleDur={cycleDur} phaseStart={phase(3, stepsOff)} />
-                  <Pipe id="p5" d={pr.bankConf} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(4, stepsOff)} />
-                  <Pipe id="p6" d={pr.escRel} color={T.purple} cycleDur={cycleDur} phaseStart={phase(5, stepsOff)} />
-                  <Pipe id="p7" d={pr.relLp} color={T.indigo} cycleDur={cycleDur} phaseStart={phase(6, stepsOff)} />
+                  <Pipe id="p1" d={paths.offramp.walEsc} color={T.amber} cycleDur={cycleDur} phaseStart={phase(0, stepsOff)} />
+                  <Pipe id="p2" d={paths.offramp.escGaia} color={T.purple} cycleDur={cycleDur} phaseStart={phase(1, stepsOff)} />
+                  <Pipe id="p3" d={paths.offramp.gaiaLp} color={T.teal} cycleDur={cycleDur} phaseStart={phase(2, stepsOff)} />
+                  <Pipe id="p4" d={paths.offramp.lpBank} color={T.green} cycleDur={cycleDur} phaseStart={phase(3, stepsOff)} />
+                  <Pipe id="p5" d={paths.offramp.bankConf} color={T.pink} dashed cycleDur={cycleDur} phaseStart={phase(4, stepsOff)} />
+                  <Pipe id="p6" d={paths.offramp.escRel} color={T.purple} cycleDur={cycleDur} phaseStart={phase(5, stepsOff)} />
+                  <Pipe id="p7" d={paths.offramp.relLp} color={T.indigo} cycleDur={cycleDur} phaseStart={phase(6, stepsOff)} />
                 </>
               )}
 

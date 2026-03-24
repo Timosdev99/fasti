@@ -139,7 +139,7 @@ const brands = [
 
 function InfiniteMarquee({ items, speed = 40, direction = 1 }: { items: any, speed?: number, direction?: number }) {
   const x = useMotionValue(0);
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const copyWidth = useRef(0);
 
   useAnimationFrame((_, delta) => {
@@ -195,10 +195,7 @@ export default function Web3TrustedBrands() {
     <section className="relative bg-transparent overflow-hidden pb-10 -mt-8">
 
       <div className="pointer-events-none absolute -top-12 left-0 right-0 h-24 z-10 bg-gradient-to-b from-[#05060b] to-transparent" />
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-24 left-[10%] h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.22),rgba(2,6,23,0))] blur-3xl" />
-        <div className="absolute -bottom-28 right-[8%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.18),rgba(2,6,23,0))] blur-3xl" />
-      </div>
+
 
 
       <div className="pointer-events-none absolute inset-y-0 left-0 w-32 z-10 bg-gradient-to-r from-[#05060b] to-transparent" />

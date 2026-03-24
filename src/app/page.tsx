@@ -1,7 +1,7 @@
 import FastPayHero from "@/components/LandingPage";
 import Web3TrustedBrands from "@/components/TrustedBrand";
 import Header from "@/components/Header";
-import Flow from "@/components/flow";
+
 
 function DotGridBackground() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
       <main className="relative">
         <Header />
         <FastPayHero />
-        <Web3TrustedBrands />
+
       </main>
     </div>
   );

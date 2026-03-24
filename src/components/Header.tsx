@@ -16,7 +16,7 @@ export default function Header() {
 
       <div className="flex items-center gap-8">
         <a href="#" className="text-sm text-slate-300 hover:text-white transition-colors">Tools</a>
-        <a href="#" className="text-sm text-slate-300 hover:text-white transition-colors">Docs</a>
+        <a href="#" className="text-sm text-slate-300 hover:text-white transition-colors">Products</a>
         <a href="#" className="text-sm text-slate-300 hover:text-white transition-colors">Research</a>
 
       </div>

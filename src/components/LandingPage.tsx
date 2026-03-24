@@ -1,17 +1,8 @@
 "use client";
-
+import Web3TrustedBrands from "./TrustedBrand";
 import { useEffect, useRef, useState } from "react";
 
 
-function Chip({ className, children }: any) {
-  return (
-    <div
-      className={`absolute flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/10 shadow-[0_6px_24px_rgba(2,6,23,0.5)] rounded-full px-3 py-1.5 text-xs font-medium text-slate-200 whitespace-nowrap select-none ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
 
 
 export default function FastPayHero() {
@@ -33,27 +24,6 @@ export default function FastPayHero() {
         <div className="relative w-full max-w-4xl mx-auto">
 
 
-          <Chip className={`-top-10 left-[15%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}`}
-            style={{ transitionDelay: "200ms" }}>
-            <span className="w-4 h-4 rounded-full bg-emerald-400 flex items-center justify-center text-white text-[9px] font-black">$</span>
-            4
-          </Chip>
-
-          <Chip className={`-top-8 right-[12%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}`}
-            style={{ transitionDelay: "350ms" }}>
-            <img src="https://flagcdn.com/w20/ng.png" className="w-4 h-3 rounded-sm object-cover" alt="flag" />
-            baby boy
-          </Chip>
-
-          <Chip className={`top-36 left-[2%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2"}`}
-            style={{ transitionDelay: "150ms" }}>
-            <span className="w-4 h-4 rounded-full bg-blue-500 flex items-center justify-center">
-              <svg viewBox="0 0 16 16" className="w-2.5 h-2.5" fill="white">
-                <path d="M8 1v14M1 8h14" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
-            </span>
-            Send USDT
-          </Chip>
 
 
           <h1 className={`text-5xl md:text-6xl font-bold text-white leading-[1.12] tracking-tight mb-6 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
@@ -61,7 +31,7 @@ export default function FastPayHero() {
             <span className="text-cyan-300">Fastdriving</span>{" "}
             the future of{" "}
             <br className="hidden md:block" />
-            <span className="text-emerald-300">decentralized payment</span>{" "}
+            <span className="text-emerald-300">decentralized financial</span>{" "}
             systems
           </h1>
 
@@ -83,49 +53,11 @@ export default function FastPayHero() {
           </div>
 
 
-          <Chip className={`bottom-0 right-[8%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-            style={{ transitionDelay: "500ms" }}>
-            <svg viewBox="0 0 20 20" className="w-3.5 h-3.5 text-blue-400" fill="none">
-              <path d="M10 2L18 6.5V13.5L10 18L2 13.5V6.5L10 2Z" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-            <span>5000 NGN</span>
-            <span className="text-white/30">|</span>
-            <span className="text-cyan-300 font-semibold cursor-pointer hover:text-cyan-200">Send</span>
-          </Chip>
-
-          <Chip className={`-bottom-10 left-[5%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-            style={{ transitionDelay: "450ms" }}>
-            <svg viewBox="0 0 20 20" className="w-3.5 h-3.5 text-slate-400" fill="none">
-              <rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M2 8h16" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-            <span>578 USDT</span>
-            <span className="text-white/30">|</span>
-            <span className="text-cyan-300 font-semibold cursor-pointer hover:text-cyan-200">Max</span>
-          </Chip>
-
-          <Chip className={`-bottom-20 left-[35%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-            style={{ transitionDelay: "600ms" }}>
-            <svg viewBox="0 0 20 20" className="w-3.5 h-3.5 text-slate-400" fill="none">
-              <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" />
-              <path d="M10 6v4l2.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            1 USDT ~ 1400 NGN
-          </Chip>
-
-          <Chip className={`-bottom-32 right-[20%] transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}
-            style={{ transitionDelay: "700ms" }}>
-            <span className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center">
-              <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none">
-                <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            Create intent
-          </Chip>
         </div>
+
       </div>
 
-
+      <Web3TrustedBrands />
       <button className="fixed bottom-6 right-6 z-30 w-12 h-12 bg-white/10 hover:bg-white/20 transition-colors text-white rounded-full flex items-center justify-center shadow-[0_10px_24px_rgba(2,6,23,0.6)] text-lg font-bold border border-white/10">
         ?
       </button>
